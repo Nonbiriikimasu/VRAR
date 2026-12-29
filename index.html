@@ -31,56 +31,6 @@
   #arrive { position:fixed; inset:0; z-index:15; display:none; justify-content:center; align-items:center; pointer-events:none; }
   #arrive div { background:rgba(29,185,84,.95); color:#fff; font-size:28px; font-weight:800; padding:22px 30px; border-radius:20px; }
 </style>
-</head>
-<body>
-
-<div id="start">
-  <h1>迷わない巨大駅<br>Web ARナビ（試作）</h1>
-  <p>柱に貼られたマーカーをカメラで読むと、<br>行き先への矢印が表示されます。</p>
-  <select id="dest">
-    <option value="toyoko">東横線ホーム</option>
-  </select>
-  <button id="go">案内をはじめる</button>
-</div>
-
-<div id="top" class="ui"><span id="route">渋谷駅 → 東横線ホーム</span><small>試作版</small></div>
-
-<div id="bottom" class="ui">
-  <div id="card">
-    <div id="status"><span id="dot"></span><span id="statusText">マーカーを探しています…</span></div>
-    <div id="msg">近くの柱のマーカーを<br>カメラに映してください</div>
-    <div id="steps">
-      <div class="step" data-i="0">① 改札</div>
-      <div class="step" data-i="1">② 通路</div>
-      <div class="step" data-i="2">③ ホーム</div>
-    </div>
-  </div>
-</div>
-
-<div id="arrive"><div>🎉 到着しました！</div></div>
-
-<a-scene embedded vr-mode-ui="enabled: false"
-  renderer="logarithmicDepthBuffer: true; precision: medium; antialias: true"
-  arjs="sourceType: webcam; debugUIEnabled: false;">
-
-  <!-- ① 改札（Hiroマーカー）：まっすぐ進む -->
-  <a-marker preset="hiro" smooth="true" smooth-count="5" nav-point="index: 0">
-    <a-entity rotation="0 0 0"><a-entity nav-arrow></a-entity></a-entity>
-  </a-marker>
-
-  <!-- ② 通路（「通」マーカー）：左に曲がる -->
-  <a-marker type="pattern" url="tsuro.patt" smooth="true" smooth-count="5" nav-point="index: 1">
-    <a-entity rotation="0 90 0"><a-entity nav-arrow></a-entity></a-entity>
-  </a-marker>
-
-  <!-- ③ ホーム（漢字マーカー）：到着 -->
-  <a-marker preset="kanji" smooth="true" smooth-count="5" nav-point="index: 2">
-    <a-entity nav-goal></a-entity>
-  </a-marker>
-
-  <a-entity camera></a-entity>
-</a-scene>
-
 <script>
 // 各マーカー地点の案内（地点ごとに3D地図から作るイメージ）
 const POINTS = [
@@ -159,7 +109,60 @@ function show(i, found) {
   });
 }
 
-$('go').addEventListener('click', () => { $('start').style.display = 'none'; });
+document.addEventListener('DOMContentLoaded', () => {
+  $('go').addEventListener('click', () => { $('start').style.display = 'none'; });
+});
 </script>
+</head>
+<body>
+
+<div id="start">
+  <h1>迷わない巨大駅<br>Web ARナビ（試作）</h1>
+  <p>柱に貼られたマーカーをカメラで読むと、<br>行き先への矢印が表示されます。</p>
+  <select id="dest">
+    <option value="toyoko">東横線ホーム</option>
+  </select>
+  <button id="go">案内をはじめる</button>
+</div>
+
+<div id="top" class="ui"><span id="route">渋谷駅 → 東横線ホーム</span><small>試作版</small></div>
+
+<div id="bottom" class="ui">
+  <div id="card">
+    <div id="status"><span id="dot"></span><span id="statusText">マーカーを探しています…</span></div>
+    <div id="msg">近くの柱のマーカーを<br>カメラに映してください</div>
+    <div id="steps">
+      <div class="step" data-i="0">① 改札</div>
+      <div class="step" data-i="1">② 通路</div>
+      <div class="step" data-i="2">③ ホーム</div>
+    </div>
+  </div>
+</div>
+
+<div id="arrive"><div>🎉 到着しました！</div></div>
+
+<a-scene embedded vr-mode-ui="enabled: false"
+  renderer="logarithmicDepthBuffer: true; precision: medium; antialias: true"
+  arjs="sourceType: webcam; debugUIEnabled: false;">
+
+  <!-- ① 改札（Hiroマーカー）：まっすぐ進む -->
+  <a-marker preset="hiro" smooth="true" smooth-count="5" nav-point="index: 0">
+    <a-entity rotation="0 0 0"><a-entity nav-arrow></a-entity></a-entity>
+  </a-marker>
+
+  <!-- ② 通路（「通」マーカー）：左に曲がる -->
+  <a-marker type="pattern" url="tsuro.patt" smooth="true" smooth-count="5" nav-point="index: 1">
+    <a-entity rotation="0 90 0"><a-entity nav-arrow></a-entity></a-entity>
+  </a-marker>
+
+  <!-- ③ ホーム（漢字マーカー）：到着 -->
+  <a-marker preset="kanji" smooth="true" smooth-count="5" nav-point="index: 2">
+    <a-entity nav-goal></a-entity>
+  </a-marker>
+
+  <a-entity camera></a-entity>
+</a-scene>
+
+
 </body>
 </html>
