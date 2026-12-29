@@ -61,20 +61,20 @@
 
 <a-scene embedded vr-mode-ui="enabled: false"
   renderer="logarithmicDepthBuffer: true; precision: medium; antialias: true"
-  arjs="sourceType: webcam; detectionMode: mono_and_matrix; matrixCodeType: 3x3; debugUIEnabled: false;">
+  arjs="sourceType: webcam; debugUIEnabled: false;">
 
-  <!-- ① 改札（バーコード3）：まっすぐ進む -->
-  <a-marker type="barcode" value="3" smooth="true" smoothCount="5" nav-point="index: 0">
+  <!-- ① 改札（Hiroマーカー）：まっすぐ進む -->
+  <a-marker preset="hiro" smooth="true" smooth-count="5" nav-point="index: 0">
     <a-entity rotation="0 0 0"><a-entity nav-arrow></a-entity></a-entity>
   </a-marker>
 
-  <!-- ② 通路（バーコード5）：左に曲がる -->
-  <a-marker type="barcode" value="5" smooth="true" smoothCount="5" nav-point="index: 1">
+  <!-- ② 通路（「通」マーカー）：左に曲がる -->
+  <a-marker type="pattern" url="tsuro.patt" smooth="true" smooth-count="5" nav-point="index: 1">
     <a-entity rotation="0 90 0"><a-entity nav-arrow></a-entity></a-entity>
   </a-marker>
 
-  <!-- ③ ホーム（バーコード7）：到着 -->
-  <a-marker type="barcode" value="7" smooth="true" smoothCount="5" nav-point="index: 2">
+  <!-- ③ ホーム（漢字マーカー）：到着 -->
+  <a-marker preset="kanji" smooth="true" smooth-count="5" nav-point="index: 2">
     <a-entity nav-goal></a-entity>
   </a-marker>
 
@@ -84,9 +84,9 @@
 <script>
 // 各マーカー地点の案内（地点ごとに3D地図から作るイメージ）
 const POINTS = [
-  { name: '改札', dist: '30m', text: 'まっすぐ進みます' },
-  { name: '通路', dist: '15m', text: '左に曲がります' },
-  { name: 'ホーム', dist: '', text: '東横線ホームに到着しました' },
+  { name: '改札', dist: '30m', text: 'まっすぐ進みます', icon: '⬆️' },
+  { name: '通路', dist: '15m', text: '左に曲がります', icon: '⬅️' },
+  { name: 'ホーム', dist: '', text: '東横線ホームに到着しました', icon: '📍' },
 ];
 let reached = -1;   // ここまで通過した地点
 
@@ -144,7 +144,7 @@ function show(i, found) {
     const p = POINTS[i];
     $('dot').classList.add('on');
     $('statusText').textContent = `${p.name}のマーカーを認識しました（位置を補正）`;
-    $('msg').innerHTML = p.dist ? `<span id="dist">${p.dist}</span>${p.text}` : p.text;
+    $('msg').innerHTML = `${p.icon} ` + (p.dist ? `<span id="dist">${p.dist}</span>${p.text}` : p.text);
     $('arrive').style.display = (i === POINTS.length - 1) ? 'flex' : 'none';
     if (i === POINTS.length - 1) setTimeout(() => $('arrive').style.display = 'none', 2500);
   } else {
